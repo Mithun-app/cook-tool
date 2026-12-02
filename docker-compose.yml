@@ -1,0 +1,9 @@
+services:
+  gramlens:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      PORT: 4173
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      VISION_MODEL: ${VISION_MODEL:-gpt-4o-mini}

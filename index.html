@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f2eb" />
+  <title>GramLens — Know what goes in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="GramLens home"><span class="brand-mark">g<span>•</span></span><span>gramlens</span></a>
+      <div class="workspace-label">YOUR KITCHEN</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="scan"><span class="nav-icon">⌕</span> Scan ingredient</button>
+        <button class="nav-item" data-view="cue"><span class="nav-icon">▷</span> Video & cues</button>
+        <button class="nav-item" data-view="prep"><span class="nav-icon">☷</span> Prep list <span class="nav-count" id="navCount">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="scale-card"><div class="scale-icon">⚖</div><div><strong>No scale? No problem.</strong><p>See an estimate. Cook with confidence.</p></div></div>
+        <div class="sidebar-user"><div class="user-avatar">M</div><div><strong>My kitchen</strong><span>Local workspace</span></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-brand">◉ <b>gramlens</b></button><div class="breadcrumb">Kitchen <span>/</span> <b id="crumb">Scan ingredient</b></div><div class="top-actions"><button class="help-btn" id="darkToggle" title="Toggle dark mode">☾</button><span class="demo-pill"><i></i> Demo mode</span><button class="help-btn" title="About estimates">?</button></div></header>
+      <div class="page-wrap">
+        <section class="view active" id="scanView">
+          <div class="page-heading"><div><div class="eyebrow">YOUR CAMERA-READY SOUS CHEF</div><h1>Know what goes in.</h1><p>Turn a spoonful, scoop or chunk into a useful estimate.</p></div><div class="heading-icon">✳</div></div>
+          <div class="scan-layout">
+            <div class="capture-column">
+              <div class="capture-card">
+                <div class="capture-tabs"><button class="capture-tab selected" data-capture="camera">◉ &nbsp;Camera</button><button class="capture-tab" data-capture="upload">▧ &nbsp;Upload photo</button></div>
+                <div class="camera-stage" id="cameraStage">
+                  <div class="stage-grid"></div><div class="focus-corners"><i></i><i></i><i></i><i></i></div>
+                  <video id="cameraVideo" autoplay playsinline hidden></video><img id="previewImage" alt="Selected ingredient preview" hidden>
+                  <div class="camera-empty" id="cameraEmpty"><div class="camera-glyph">⌁</div><strong>Frame your ingredient</strong><span>Place it beside a familiar spoon or cup</span></div>
+                  <div class="stage-footer"><span><i></i> LIVE VIEWFINDER</span><span>Good light helps</span></div>
+                </div>
+                <div class="capture-controls"><button class="primary-button" id="startCamera"><span>◉</span> Start camera</button><button class="shutter-button" id="takePhoto" aria-label="Take photo"><span></span></button><button class="icon-button" id="uploadButton" title="Upload image">＋</button><input type="file" id="imageInput" accept="image/*" hidden></div>
+                <div class="capture-note"><span>✦</span> Images are analyzed in demo mode locally. Add an API key for vision analysis.</div>
+              </div>
+              <div class="sample-block"><div class="section-kicker">OR TRY A SAMPLE SCAN <span>↘</span></div><div class="sample-grid">
+                <button class="sample-card" data-sample="salt"><span class="sample-art salt-art">✧</span><span><b>Spoon of salt</b><small>Fine table · teaspoon</small></span><span class="arrow">↗</span></button>
+                <button class="sample-card" data-sample="rice"><span class="sample-art rice-art">◌</span><span><b>Cup of raw rice</b><small>Basmati · measuring cup</small></span><span class="arrow">↗</span></button>
+                <button class="sample-card" data-sample="tofu"><span class="sample-art tofu-art">▦</span><span><b>Tofu chunk</b><small>Firm · one piece</small></span><span class="arrow">↗</span></button>
+                <button class="sample-card" data-sample="video"><span class="sample-art video-art">▷</span><span><b>Cooking video frame</b><small>“Add one spoon of salt”</small></span><span class="arrow">↗</span></button>
+              </div></div>
+            </div>
+            <aside class="result-column"><div class="result-card" id="resultCard"><div class="result-topline"><span class="result-label"><i></i> ESTIMATED AMOUNT</span><span class="ai-tag">✦ AI VISUAL ESTIMATE</span></div><div class="result-placeholder" id="resultPlaceholder"><div class="placeholder-orbit">g</div><h3>Your estimate lives here</h3><p>Take a photo or try one of the sample scans to get started.</p></div><div id="resultContent" hidden></div></div>
+              <div class="precision-note"><span class="precision-icon">!</span><div><strong>Use a scale for precision</strong><p>Visual estimates are a helpful guide, not a replacement for weighing. Salt, yeast and baking powder can change a dish quickly.</p></div></div>
+              <div class="how-card"><div class="how-icon">✳</div><div><strong>How GramLens thinks</strong><p>We estimate visible volume, then apply ingredient-specific density. Your result includes a realistic range.</p></div></div>
+            </aside>
+          </div>
+          <section class="target-card" aria-label="Target measurement"><div><div class="section-kicker">POUR TO A TARGET</div><strong>Live target guide</strong><p>Set a target and compare each camera estimate as you pour.</p></div><div class="target-controls"><input id="targetAmount" class="text-input" type="number" min="0.1" step="0.1" placeholder="1.5"><select id="targetUnit" class="text-input"><option value="cup">cups</option><option value="ml">ml</option><option value="tbsp">tbsp</option><option value="tsp">tsp</option></select><select id="targetIngredient" class="text-input"><option>milk</option><option>water</option><option>oil</option><option>flour</option><option>sugar</option><option>salt</option></select><button id="setTarget" class="primary-button">Set target</button></div><div id="targetStatus" class="target-status" aria-live="polite">No target set. Take a photo to compare.</div><div class="privacy-note">🔒 Live video stays in your browser. A captured still is sent to the configured vision provider only when enabled; this app does not retain images. Results are estimates; use a kitchen scale for baking.</div></section>
+        </section>
+
+        <section class="view" id="cueView">
+          <div class="page-heading"><div><div class="eyebrow">FROM VIDEO TO YOUR KITCHEN</div><h1>Decode the “one spoon.”</h1><p>Paste a recipe cue, choose your assumptions, and get a practical conversion.</p></div><div class="heading-icon">▷</div></div>
+          <section class="recipe-card"><div class="section-kicker">RECIPE SCALER</div><h2>Scale a recipe for your table.</h2><p>Paste recipe text or video description. Automatic YouTube transcript fetching is not configured in this MVP.</p><div class="recipe-controls"><textarea id="recipeInput" placeholder="Recipe text or YouTube URL&#10;2 cups flour&#10;1 cup milk&#10;1 tsp salt&#10;Serves 4"></textarea><label>Original servings<input id="originalServings" type="number" min="1" value="4"></label><label>Your servings<input id="desiredServings" type="number" min="1" value="4"></label><button id="scaleRecipe" class="primary-button">Extract &amp; scale</button></div><div id="recipeOutput"></div></section>
+          <section class="step-card"><div class="step-head"><div><div class="section-kicker">COOKING COMPANION</div><strong id="stepText">Add recipe steps to begin cooking.</strong></div><button id="speakStep" class="outline-button">🔊 Read aloud</button></div><div class="step-actions"><button id="voiceCommand" class="outline-button">🎙 Voice command</button><button id="nextStep" class="primary-button">Next step →</button><span id="stepTimer"></span></div></section>
+          <div class="cue-layout"><div class="cue-card"><label class="field-label" for="cueInput">RECIPE LINE OR VIDEO CUE</label><div class="cue-input-wrap"><textarea id="cueInput" placeholder="e.g. Add one spoon of salt and a cup of rice…"></textarea><button id="parseCue" class="primary-button">✦ &nbsp;Find amounts</button></div><div class="cue-examples"><span>TRY:</span><button data-cue="Add one spoon of salt">one spoon of salt</button><button data-cue="Take one cup of raw rice">one cup of rice</button><button data-cue="Add a piece of firm tofu">a piece of tofu</button></div><div class="upload-frame"><div class="frame-icon">▧</div><div><strong>Have a video screenshot?</strong><span>Upload a frame to inspect it alongside the recipe cue.</span></div><button id="cueUploadButton" class="outline-button">Upload frame</button><input type="file" id="cueImageInput" accept="image/*" hidden></div><div class="frame-preview" id="framePreview" hidden><img id="cuePreviewImage" alt="Recipe frame preview"><span>Frame ready · demo text analysis</span><button id="removeFrame" aria-label="Remove frame">×</button></div></div>
+            <div class="cue-results" id="cueResults"><div class="cue-empty"><div>↗</div><h3>Your conversion will show here</h3><p>Enter a recipe line to see the detected amounts and tune the assumptions.</p></div></div></div>
+        </section>
+
+        <section class="view" id="prepView">
+          <div class="page-heading"><div><div class="eyebrow">SET YOURSELF UP FOR SUCCESS</div><h1>Prep, at your pace.</h1><p>Your measured ingredients and kitchen references, all in one place.</p></div><div class="heading-icon">☷</div></div>
+          <div class="prep-layout"><div class="prep-main"><div class="prep-list-card"><div class="prep-card-head"><div><div class="section-kicker">ACTIVE PREP LIST</div><h2 id="prepTitle">Tonight’s recipe</h2></div><button class="text-button" id="clearPrep">Clear list</button></div><div class="prep-items" id="prepItems"></div><div class="prep-empty" id="prepEmpty"><span>☷</span><h3>Your prep list is ready</h3><p>Add an estimate from Scan or Video & cues to keep your cooking on track.</p><button class="outline-button" data-go="scan">Scan an ingredient</button></div><div class="prep-foot"><span id="prepProgress">0 ingredients checked</span><span class="progress-track"><i id="progressBar"></i></span></div></div></div>
+            <aside class="calibration-card"><div class="calibration-head"><span class="calibration-icon">⌖</span><span class="section-kicker">MAKE IT YOURS</span></div><h2>Calibrate your go-to.</h2><p>Save the capacity of your own spoon or cup to make future estimates more personal.</p><label class="field-label" for="vesselName">REFERENCE NAME</label><input id="vesselName" class="text-input" placeholder="e.g. My blue mug"><label class="field-label" for="vesselType">VESSEL TYPE</label><select id="vesselType" class="text-input"><option value="teaspoon">Teaspoon</option><option value="tablespoon">Tablespoon</option><option value="cup">Measuring cup</option><option value="bowl">Bowl</option></select><label class="field-label" for="vesselVolume">CAPACITY (ML)</label><div class="input-suffix"><input id="vesselVolume" class="text-input" type="number" min="1" placeholder="15"><span>ml</span></div><div class="calibration-hint">Find capacity by filling with water and measuring, or use a preset.</div><button class="primary-button full-button" id="saveCalibration">Save reference <span>→</span></button><div class="saved-references" id="savedReferences"></div></aside>
+          </div>
+        </section>
+        <footer class="page-footer"><span>Made for the curious cook <b>✳</b></span><span>Estimates are approximate · Always taste as you go</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+</body>
+</html>
