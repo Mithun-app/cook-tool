@@ -1,5 +1,5 @@
 services:
-  gramlens:
+  mith-app:
     build: .
     ports:
       - "4173:4173"

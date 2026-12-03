@@ -1,6 +1,6 @@
-# GramLens
+# Mith App
 
-A mobile-first cooking measurement assistant MVP. It combines camera capture, cautious ingredient weight estimates, recipe cue conversion, practical serving scaling, target guidance, personal vessel calibration, a prep list, and a hands-free step view.
+Mith App is a mobile-first cooking measurement assistant. It combines camera capture, cautious ingredient weight estimates, recipe cue conversion, practical serving scaling, target guidance, personal vessel calibration, a prep list, recent estimates, and a hands-free step view.
 
 ## Run
 
@@ -34,6 +34,7 @@ flowchart LR
 - Ingredient cue parsing for common kitchen ingredients, manual variant assumptions, personal vessel calibration, and a persistent local prep checklist.
 - Recipe text scaling with practical fraction rounding, measurement shortcuts, ingredient-linked target setup, and seasoning/frying adjustment tips.
 - Target guide compares the latest estimate with a requested amount. Voice readout, browser speech recognition commands, numbered cooking steps, and timers are supported when the browser provides those APIs.
+- Recent estimates are saved locally so cooks can reopen their last five scans without repeating the capture.
 - Installable PWA shell with offline-cached static assets and dark mode.
 
 ## Configuration

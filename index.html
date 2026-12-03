@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f4f2eb" />
-  <title>GramLens — Know what goes in</title>
+  <title>Mith App — Know what goes in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="GramLens home"><span class="brand-mark">g<span>•</span></span><span>gramlens</span></a>
+      <a class="brand" href="#" aria-label="Mith App home"><span class="brand-mark">M<span>•</span></span><span>Mith App</span></a>
       <div class="workspace-label">YOUR KITCHEN</div>
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-item active" data-view="scan"><span class="nav-icon">⌕</span> Scan ingredient</button>
@@ -28,7 +28,7 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar"><button class="mobile-brand">◉ <b>gramlens</b></button><div class="breadcrumb">Kitchen <span>/</span> <b id="crumb">Scan ingredient</b></div><div class="top-actions"><button class="help-btn" id="darkToggle" title="Toggle dark mode">☾</button><span class="demo-pill"><i></i> Demo mode</span><button class="help-btn" title="About estimates">?</button></div></header>
+      <header class="topbar"><button class="mobile-brand">◉ <b>Mith App</b></button><div class="breadcrumb">Kitchen <span>/</span> <b id="crumb">Scan ingredient</b></div><div class="top-actions"><button class="help-btn" id="darkToggle" title="Toggle dark mode">☾</button><span class="demo-pill"><i></i> Demo mode</span><button class="help-btn" title="About estimates">?</button></div></header>
       <div class="page-wrap">
         <section class="view active" id="scanView">
           <div class="page-heading"><div><div class="eyebrow">YOUR CAMERA-READY SOUS CHEF</div><h1>Know what goes in.</h1><p>Turn a spoonful, scoop or chunk into a useful estimate.</p></div><div class="heading-icon">✳</div></div>
@@ -51,10 +51,11 @@
                 <button class="sample-card" data-sample="tofu"><span class="sample-art tofu-art">▦</span><span><b>Tofu chunk</b><small>Firm · one piece</small></span><span class="arrow">↗</span></button>
                 <button class="sample-card" data-sample="video"><span class="sample-art video-art">▷</span><span><b>Cooking video frame</b><small>“Add one spoon of salt”</small></span><span class="arrow">↗</span></button>
               </div></div>
+              <section class="recent-card" aria-label="Recent estimates"><div class="recent-head"><div><div class="section-kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Recent estimates</h2></div><button class="text-button" id="clearHistory">Clear</button></div><div id="recentItems" class="recent-items"></div><div class="recent-empty" id="recentEmpty">Your last few sample and photo estimates will appear here.</div></section>
             </div>
             <aside class="result-column"><div class="result-card" id="resultCard"><div class="result-topline"><span class="result-label"><i></i> ESTIMATED AMOUNT</span><span class="ai-tag">✦ AI VISUAL ESTIMATE</span></div><div class="result-placeholder" id="resultPlaceholder"><div class="placeholder-orbit">g</div><h3>Your estimate lives here</h3><p>Take a photo or try one of the sample scans to get started.</p></div><div id="resultContent" hidden></div></div>
               <div class="precision-note"><span class="precision-icon">!</span><div><strong>Use a scale for precision</strong><p>Visual estimates are a helpful guide, not a replacement for weighing. Salt, yeast and baking powder can change a dish quickly.</p></div></div>
-              <div class="how-card"><div class="how-icon">✳</div><div><strong>How GramLens thinks</strong><p>We estimate visible volume, then apply ingredient-specific density. Your result includes a realistic range.</p></div></div>
+              <div class="how-card"><div class="how-icon">✳</div><div><strong>How Mith App estimates</strong><p>We estimate visible volume, then apply ingredient-specific density. Your result includes a realistic range.</p></div></div>
             </aside>
           </div>
           <section class="target-card" aria-label="Target measurement"><div><div class="section-kicker">POUR TO A TARGET</div><strong>Live target guide</strong><p>Set a target and compare each camera estimate as you pour.</p></div><div class="target-controls"><input id="targetAmount" class="text-input" type="number" min="0.1" step="0.1" placeholder="1.5"><select id="targetUnit" class="text-input"><option value="cup">cups</option><option value="ml">ml</option><option value="tbsp">tbsp</option><option value="tsp">tsp</option></select><select id="targetIngredient" class="text-input"><option>milk</option><option>water</option><option>oil</option><option>flour</option><option>sugar</option><option>salt</option></select><button id="setTarget" class="primary-button">Set target</button></div><div id="targetStatus" class="target-status" aria-live="polite">No target set. Take a photo to compare.</div><div class="privacy-note">🔒 Live video stays in your browser. A captured still is sent to the configured vision provider only when enabled; this app does not retain images. Results are estimates; use a kitchen scale for baking.</div></section>
